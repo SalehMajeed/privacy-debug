@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import '@/app/globals.css'
-import { Bookmark, ChevronsLeft, ChevronsRight, Ellipsis, Heart, MessageCircle, Share2, Volume2, VolumeOff } from 'lucide-react';
-import { useRouter } from "next/navigation";
+import { Bookmark, ChevronsLeft, ChevronsRight, Ellipsis, Heart, MessageCircle, Pause, Play, Share2, Volume2, VolumeOff } from 'lucide-react';
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 
 
@@ -17,22 +17,26 @@ type Post = {
     comments: Array<{ user: string; text: string }>;
 };
 
-export default function Home() {
-    const [open, setOpen] = useState(false);
-    const [activeStory, setActiveStory] = useState({ userIndex: 0, itemIndex: 0 });
-    const [isPlaying, setIsPlaying] = useState(true);
-    const [showVolumeBtn, setShowVolumeBtn] = useState(false);
+export default function RealPage() {
+    const { id } = useParams();
+    const router = useRouter();
+
     const [showFull, setShowFull] = useState<{ [Key: number]: boolean }>({});
     const [saved, setSaved] = useState<{ [key: number]: boolean }>({});
     const [likedPosts, setLikedPosts] = useState<{ [key: number]: boolean }>({});
-    const [mutedVideos, setMutedVideos] = useState<{ [key: number]: boolean }>({});
-    const [activeTab, setActiveTab] = useState("Following");
-    const router = useRouter();
     const [posts, setPosts] = useState<Post[]>([]);
-
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-    const postRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const scrollRef = useRef<HTMLDivElement>(null);
+    const [videoStates, setVideoStates] = useState<{
+        [key: number]: {
+            isPlaying: boolean;
+            isMuted: boolean;
+            showIcon: 'play' | 'pause' | null;
+        }
+    }>({});
+
+    const currentIndex = posts.findIndex((p) => p.id === Number(id));
+    const currentPost = posts[currentIndex];
+
 
     // Data fetching
     useEffect(() => {
@@ -41,6 +45,42 @@ export default function Home() {
             .then((data) => setPosts(data))
             .catch((err) => console.error(err));
     }, []);
+
+
+    // useEffect(() => {
+    //     const handleScroll = () => {
+    //         const scrollY = window.scrollY;
+    //         const scrollHeight = document.body.scrollHeight - window.innerHeight;
+    //         if (scrollY >= scrollHeight - 10) {
+    //             const nextPost = posts[currentIndex + 1];
+    //             if (nextPost) {
+    //                 router.push(`/reels/${nextPost.id}`);
+    //             }
+    //         } else if (scrollY <= 0) {
+    //             const prevPost = posts[currentIndex - 1];
+    //             if (prevPost) {
+    //                 router.push(`/reels/${prevPost.id}`);
+    //             }
+    //         }
+    //     };
+
+    //     window.addEventListener("scroll", handleScroll);
+    //     return () => window.removeEventListener("scroll", handleScroll);
+    // }, [currentIndex, router]);
+
+    useEffect(() => {
+        const handleWheel = (e: WheelEvent) => {
+            if (e.deltaY > 0) {
+                const nextPost = posts[currentIndex + 1];
+                if (nextPost) router.replace(`/reels/${nextPost.id}`);
+            } else if (e.deltaY < 0) {
+                const prevPost = posts[currentIndex - 1];
+                if (prevPost) router.replace(`/reels/${prevPost.id}`);
+            }
+        };
+        window.addEventListener("wheel", handleWheel, { passive: true });
+        return () => window.removeEventListener("wheel", handleWheel);
+    }, [currentIndex, posts, router]);
 
     // Improved Auto-play on scroll
     useEffect(() => {
@@ -80,30 +120,50 @@ export default function Home() {
         };
     }, [posts]);
 
-    // Handle video click for mute/unmute
-    const handleVideoClick = (postId: number) => {
-        setShowVolumeBtn(true);
 
-        // Toggle mute for specific video
-        setMutedVideos(prev => ({
-            ...prev,
-            [postId]: !prev[postId]
-        }));
-
-        setTimeout(() => setShowVolumeBtn(false), 2000);
-    }
-
-    // Toggle play/pause for specific video
+    // Toggle Play/Pause 
     const togglePlayPause = (postId: number) => {
         const video = videoRefs.current[postId];
         if (video) {
             if (video.paused) {
-                video.play();
+                video.play().catch(err => {
+                    console.log("Play failed:", err);
+                });
+                setVideoStates(prev => ({
+                    ...prev,
+                    [postId]: { ...prev[postId], isPlaying: true, showIcon: 'play' }
+                }));
             } else {
                 video.pause();
+                setVideoStates(prev => ({
+                    ...prev,
+                    [postId]: { ...prev[postId], isPlaying: false, showIcon: 'pause' }
+                }));
             }
+
+            setTimeout(() => {
+                setVideoStates(prev => ({
+                    ...prev,
+                    [postId]: { ...prev[postId], showIcon: null }
+                }));
+            }, 500);
         }
-    }
+    };
+
+
+    // Handle mute/unmute
+    const handleMuteClick = (postId: number, e: React.MouseEvent) => {
+        e.stopPropagation(); // Prevent triggering video click
+        const video = videoRefs.current[postId];
+        if (video) {
+            video.muted = !video.muted;
+            setVideoStates(prev => ({
+                ...prev,
+                [postId]: { ...prev[postId], isMuted: video.muted }
+            }));
+        }
+    };
+
 
     const toggleLike = (id: number) => {
         setLikedPosts((prev) => ({
@@ -151,78 +211,80 @@ export default function Home() {
 
             {/* Reels Section */}
             <div className="w-full max-w-[450px]">
-                {posts.map((post, index) => {
-                    const { shortText, isTruncated } = truncateText(post.caption);
-                    const isMuted = mutedVideos[post.id];
+                {currentPost && (() => {
+                    const { shortText, isTruncated } = truncateText(currentPost.caption);
+                    const videoState = videoStates[currentPost.id] || { isPlaying: false, isMuted: false, showIcon: null };
 
                     return (
-                        <div key={post.id} className="mb-8 border-b border-gray-800 pb-6">
-                            <div className="relative">
+                        <div key={currentPost.id} className="mb-8 border-b border-gray-800 pb-6">
+                            <div className="relative mt-10">
 
-                                {/*Video (background layer) */}
+                                {/* Video */}
                                 <video
-                                    ref={(el) => { videoRefs.current[post.id] = el; }}
-                                    // ref={(el) => (videoRefs.current[post.id] = el)}
-                                    data-post-id={post.id}
-                                    src={post.videoUrl}
+                                    ref={(el) => { videoRefs.current[currentPost.id] = el; }}
+                                    data-post-id={currentPost.id}
+                                    src={currentPost.videoUrl}
                                     className="w-full h-[600px] object-cover bg-black z-0"
-                                    muted={isMuted}
+                                    muted={videoState.isMuted}
                                     loop
                                     playsInline
-                                    onClick={() => handleVideoClick(post.id)}
-                                    onTouchStart={() => handleVideoClick(post.id)}
+                                    onClick={() => togglePlayPause(currentPost.id)}
                                 />
 
-
-
-                                {/* Volume Button */}
-                                {showVolumeBtn && (
-                                    <button
-                                        onClick={() => handleVideoClick(post.id)}
-                                        className="absolute top-4 right-4 z-20 text-white bg-black bg-opacity-50 rounded-full p-2"
-                                    >
-                                        {isMuted ? <VolumeOff size={20} /> : <Volume2 size={20} />}
+                                {/* Play/Pause Overlay */}
+                                {videoState.showIcon && (
+                                    <button className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity duration-300">
+                                        {videoState.showIcon === 'play' ? (
+                                            <Pause size={30} className="text-white/90" />
+                                        ) : (
+                                            <Play size={30} className="text-white/90" />
+                                        )}
                                     </button>
                                 )}
 
-                                {/*User info */}
+                                {/* User info */}
                                 <div className="absolute flex items-center gap-3 bottom-20 left-3 z-20">
                                     <div className="w-8 h-8 rounded-full p-[2px] bg-gradient-to-tr from-pink-500 via-yellow-400 to-red-500">
                                         <img
-                                            src={post.profilePic}
-                                            alt={post.username}
+                                            src={currentPost.profilePic}
+                                            alt={currentPost.username}
                                             className="w-full h-full rounded-full object-cover border border-black"
                                         />
                                     </div>
-                                    <div className="username text-white font-semibold">{post.username}</div>
+                                    <div className="username text-white font-semibold">{currentPost.username}</div>
                                 </div>
 
                                 {/* Caption */}
-                                <div className="absolute text-white bottom-14 left-3 text-sm z-20">
-                                    {showFull[post.id] ? post.caption : shortText}
+                                <div className="absolute w-[375px] top-[520px] left-3 text-white text-sm z-20">
+                                    {showFull[currentPost.id] ? currentPost.caption : shortText}
                                     {isTruncated && (
                                         <button
-                                            onClick={() => toggleShow(post.id)}
+                                            onClick={() => toggleShow(currentPost.id)}
                                             className="text-gray-400 ml-1 hover:text-white"
                                         >
-                                            {showFull[post.id] ? " less" : " more"}
+                                            {showFull[currentPost.id] ? " less" : " more"}
                                         </button>
                                     )}
                                 </div>
 
+                                {/* Volume Button */}
+                                <button
+                                    onClick={(e) => handleMuteClick(currentPost.id, e)}
+                                    className="absolute top-[520px] ml-[420px] -translate-x-1/2 text-white bg-black/60 rounded-full p-2 backdrop-blur-sm"
+                                >
+                                    {videoState.isMuted ? <VolumeOff size={16} /> : <Volume2 size={16} />}
+                                </button>
+
                                 {/* Actions */}
                                 <div className="absolute flex flex-col items-center right-4 bottom-28 gap-6 z-20">
-                                    <button
-                                        onClick={() => toggleLike(post.id)}
-                                        className="transition-transform hover:scale-110"
-                                    >
+                                    <button onClick={() => toggleLike(currentPost.id)}>
                                         <Heart
                                             size={24}
-                                            className={`transition-all duration-300 ${likedPosts[post.id]
+                                            className={`transition-all duration-300 ${likedPosts[currentPost.id]
                                                 ? "text-red-500 scale-110"
                                                 : "text-white"
                                                 }`}
-                                            fill={likedPosts[post.id] ? "currentColor" : "none"}
+                                            fill={likedPosts[currentPost.id] ? "currentColor" : "none"}
                                         />
                                     </button>
 
@@ -230,25 +292,21 @@ export default function Home() {
                                         <MessageCircle size={24} />
                                     </button>
 
-                                    <button
-                                        onClick={() => toggleSave(post.id)}
-                                        className="transition-transform hover:scale-110"
-                                    >
+                                    <button onClick={() => toggleSave(currentPost.id)}>
                                         <Bookmark
                                             size={24}
-                                            className={`transition-all duration-300 ${saved[post.id]
+                                            className={`transition-all duration-300 ${saved[currentPost.id]
                                                 ? "fill-white text-white"
                                                 : "fill-none text-white"
                                                 }`}
                                         />
                                     </button>
                                 </div>
-
                             </div>
-
                         </div>
                     );
-                })}
+                })()}
+
             </div>
         </div>
     );
