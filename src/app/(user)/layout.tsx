@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 const queryClient = new QueryClient();
 import Link from "next/link";
-import "./globals.css";
+import "../globals.css";
 import {
   Bell,
   Compass,
@@ -48,11 +48,11 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
 
   // const user = data;
   // const profile = user.userProfile || {};
-
+``
 
   return (
     <html lang="en">
-      <body className="bg-black text-white">
+      <body className=" text-white">
         <div className="flex min-h-screen">
           {/* Left Sidebar */}
           <aside className="hidden md:flex flex-col justify-between border-r border-gray-800 p-5 fixed h-screen">
@@ -134,7 +134,7 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
           </aside>
 
           {/* Main Feed */}
-          <main className="flex-1 flex justify-center p-5 md:ml-[80px]">
+          <main className="flex-1 flex justify-center bg-black text-white">
             <div className="w-full">{children}</div>
           </main>
 
