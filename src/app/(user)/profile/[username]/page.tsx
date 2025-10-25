@@ -107,7 +107,7 @@ function ProfilePage() {
           <div className="flex sm:justify-between justify-between">
             <div className="flex justify-center sm:justify-start">
               <img
-                className="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-gray-300"
+                className="w-20 h-20 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-gray-300 cursor-pointer"
                 src={
                   profile.ProfilePicture && profile.ProfilePicture.trim() !== ""
                     ? profile.ProfilePicture
@@ -127,12 +127,12 @@ function ProfilePage() {
                       <button className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-gray-700 text-white hover:bg-gray-600">
                         Edit Profile
                       </button>
-                    </Link>
+                    </Link> 
                   ) : isFollowing ? (
                     <button
                       onClick={() => unfollowMutation.mutate(user.id)}
                       disabled={unfollowMutation.isPending}
-                      className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                      className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                     >
                       Unfollow
                     </button>
@@ -140,7 +140,7 @@ function ProfilePage() {
                     <button
                       onClick={() => followMutation.mutate(user.id)}
                       disabled={followMutation.isPending}
-                      className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50"
+                      className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                     >
                       Follow
                     </button>
@@ -155,7 +155,7 @@ function ProfilePage() {
                   <span className="text-gray-500 text-sm">Posts</span>
                 </div>
                 <Link href={`${user.username}/followers`}>
-                  <div className="flex flex-col items-center">
+                  <div className="flex flex-col items-center ">
                     <span className="font-bold text-xl">{data?.followers?.length || 0}</span>
                     <span className="text-gray-500 text-sm">Followers</span>
                   </div>
@@ -202,7 +202,7 @@ function ProfilePage() {
           <div className="w-full mt-4">
             {isOwnProfile ? (
               <Link href={`/profile/${user.username}/edit`}>
-                <button className="w-full py-3 rounded-lg text-sm font-medium bg-gray-700 text-white hover:bg-gray-600 transition shadow-lg">
+                <button className="w-full py-3 rounded-lg text-sm font-medium bg-gray-700 text-white hover:bg-gray-600 transition shadow-lg cursor-pointer">
                   Edit Profile
                 </button>
               </Link>
@@ -218,7 +218,7 @@ function ProfilePage() {
               <button
                 onClick={() => followMutation.mutate(user.id)}
                 disabled={followMutation.isPending}
-                className="w-full py-3 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition shadow-lg"
+                className="w-full py-3 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition shadow-lg cursor-pointer"
               >
                 Follow
               </button>
@@ -227,9 +227,9 @@ function ProfilePage() {
         )}
         {/* Icons Section */}
         <div className="flex justify-around mt-6">
-          <Home size={28} />
-          <Clapperboard size={28} />
-          <User size={28} />
+          <Home size={28} className="cursor-pointer"/>
+          <Clapperboard size={28} className="cursor-pointer" />
+          <User size={28} className="cursor-pointer" />
         </div>
 
         {/* Video Grid */}

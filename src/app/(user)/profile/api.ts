@@ -40,6 +40,22 @@ async function GetProfileUsername(username: string) {
   return data;
 }
 
+async function getAllUsers() {
+  const token = await getToken();
+
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    // withCredentials: true,
+  };
+
+  const apiUrl = createApiUrl('/api/users/all-users');
+  const { data } = await axios.get(apiUrl, config);
+  return data;
+}
+
 async function GetCurrentUser() {
   const token = await getToken();
 
@@ -56,7 +72,7 @@ async function GetCurrentUser() {
   return data;
 }
 
-async function SearchUserProfiel(query: string) {
+async function  SearchUserProfiel(query: string) {
   const token = await getToken();
   
   const config = {
@@ -112,4 +128,4 @@ async function UnfollowUser(followingId: string) {
 
 
 
-export { UpdateProfile, GetProfileUsername, GetCurrentUser, SearchUserProfiel, followUser, UnfollowUser };
+export { UpdateProfile, GetProfileUsername, getAllUsers ,GetCurrentUser, SearchUserProfiel, followUser, UnfollowUser };

@@ -201,13 +201,13 @@ export default function RealPage() {
     }
 
     return (
-        <div className="w-full justify-items-center bg-black min-h-screen">
+        <div className="justify-items-center ">
             {/*  Tabs (Fixed top) */}
-            <div className="fixed top-0 left-0 right-0 z-30 flex justify-center gap-6 bg-black/60 backdrop-blur-md py-3 border-b border-gray-700">
+            {/* <div className="fixed top-0 left-[150px] right-0 z-30 flex justify-center gap-6 bg-black/60 backdrop-blur-md py-3 border-b border-gray-700">
                 <Link href="/following" className='text-lg font-semibold transition-all'>Following</Link>
                 <Link href="/news" className='text-lg font-semibold transition-all'>News</Link>
                 <Link href="/explore" className='text-lg font-semibold transition-all'>Explore</Link>
-            </div>
+            </div> */}
 
             {/* Reels Section */}
             <div className="w-full max-w-[450px]">
@@ -217,14 +217,14 @@ export default function RealPage() {
 
                     return (
                         <div key={currentPost.id} className="mb-8 border-b border-gray-800 pb-6">
-                            <div className="relative mt-10">
+                            <div className="relative mt-2">
 
                                 {/* Video */}
                                 <video
                                     ref={(el) => { videoRefs.current[currentPost.id] = el; }}
                                     data-post-id={currentPost.id}
                                     src={currentPost.videoUrl}
-                                    className="w-full h-[600px] object-cover bg-black z-0"
+                                    className="w-full h-[700px] object-cover bg-black z-0"
                                     muted={videoState.isMuted}
                                     loop
                                     playsInline
@@ -255,7 +255,7 @@ export default function RealPage() {
                                 </div>
 
                                 {/* Caption */}
-                                <div className="absolute w-[375px] top-[520px] left-3 text-white text-sm z-20">
+                                <div className="absolute w-[375px] bottom-14 left-3 text-white text-sm z-20">
                                     {showFull[currentPost.id] ? currentPost.caption : shortText}
                                     {isTruncated && (
                                         <button
@@ -270,7 +270,7 @@ export default function RealPage() {
                                 {/* Volume Button */}
                                 <button
                                     onClick={(e) => handleMuteClick(currentPost.id, e)}
-                                    className="absolute top-[520px] ml-[420px] -translate-x-1/2 text-white bg-black/60 rounded-full p-2 backdrop-blur-sm"
+                                    className="absolute top-10/11 ml-[420px] -translate-x-1/2 text-white bg-black/60 rounded-full p-2 backdrop-blur-sm"
                                 >
                                     {videoState.isMuted ? <VolumeOff size={16} /> : <Volume2 size={16} />}
                                 </button>

@@ -176,13 +176,13 @@ export default function Home() {
       <div className="relative w-[450px] bg-black py-4">
         <button
           onClick={scrollLeft}
-          className="absolute left-2 top-15 transform -translate-y-1/2 z-10 w-8 h-8 rounded-full shadow text-black bg-white flex items-center justify-center"
+          className="hidden md:flex absolute left-2 top-15 transform -translate-y-1/2 z-10 w-8 h-8 rounded-full shadow text-black bg-white items-center justify-center cursor-pointer"
         >
           <ChevronsLeft size={20} />
         </button>
         <div
           ref={scrollRef}
-          className="flex gap-3 overflow-x-auto py-3 px-4 no-scrollbar"
+          className="flex gap-2 overflow-x-auto py-3 px-4 no-scrollbar"
         >
           {stories.map((story, index) => (
             <button
@@ -201,10 +201,9 @@ export default function Home() {
             </button>
           ))}
         </div>
-
         <button
           onClick={scrollRight}
-          className="absolute right-4  top-15 transform -translate-y-1/2 z-10 w-8 h-8 rounded-full shadow text-black bg-white flex items-center justify-center"
+          className="hidden md:flex absolute right-0  top-15 transform -translate-y-1/2 z-10 w-8 h-8 rounded-full shadow text-black bg-white items-center justify-center cursor-pointer "
         >
           <ChevronsRight size={20} />
         </button>
@@ -219,21 +218,20 @@ export default function Home() {
           return (
             <div key={post.id} className="mb-8 border-b border-gray-800 pb-6">
               {/* User Info */}
-              <div className="flex items-center justify-between px-4 py-2">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full p-[2px] bg-gradient-to-tr from-pink-500 via-yellow-400 to-red-500">
-                    <img
-                      src={post.profilePic}
-                      alt={post.username}
-                      className="w-full h-full rounded-full object-cover border border-black"
-                    />
-                  </div>
-                  <div className="username text-white font-semibold">{post.username}</div>
+              <div
+                className="flex items-center gap-3 cursor-pointer"
+                onClick={() => router.push(`/profile/${post.username}`)}
+              >
+                <div className="w-8 h-8 rounded-full p-[2px] bg-gradient-to-tr from-pink-500 via-yellow-400 to-red-500">
+                  <img
+                    src={post.profilePic}
+                    alt={post.username}
+                    className="w-full h-full rounded-full object-cover border border-black"
+                  />
                 </div>
-                <div className="text-white">
-                  <Ellipsis size={20} />
-                </div>
+                <div className="username text-white font-semibold">{post.username}</div>
               </div>
+
 
               {/* Video Post */}
               <div className="relative ">
@@ -267,7 +265,7 @@ export default function Home() {
                 <div className="flex gap-4">
                   <button
                     onClick={() => toggleLike(post.id)}
-                    className="transition-transform hover:scale-110"
+                    className="transition-transform hover:scale-110 cursor-pointer"
                   >
                     <Heart
                       size={24}
@@ -276,7 +274,7 @@ export default function Home() {
                       fill={likedPosts[post.id] ? "currentColor" : "none"}
                     />
                   </button>
-                  <button className="text-white transition-transform hover:scale-110">
+                  <button className="text-white transition-transform hover:scale-110 cursor-pointer">
                     <MessageCircle size={24} />
                   </button>
                   {/* <button className="text-white transition-transform hover:scale-110">
@@ -286,7 +284,7 @@ export default function Home() {
 
                 <button
                   onClick={() => toggleSave(post.id)}
-                  className="transition-transform hover:scale-110"
+                  className="transition-transform hover:scale-110  cursor-pointer"
                 >
                   <Bookmark
                     size={24}
@@ -297,17 +295,17 @@ export default function Home() {
               </div>
 
               {/* Likes and Caption */}
-              <div className="px-4">
-                <div className="text-white font-semibold mb-2">
+              <div className="px-4 ">
+                <div className="text-white font-semibold mb-2 ">
                   {post.likes.toLocaleString()} likes
                 </div>
 
-                <div className="text-white">
+                <div className="text-gray-300 text-sm w-[450px]">
                   {showFull[post.id] ? post.caption : shortText}
                   {isTruncated && (
                     <button
                       onClick={() => toggleShow(post.id)}
-                      className="text-gray-400 ml-1 zhover:text-white"
+                      className="text-gray-400 ml-1 zhover:text-white cursor-pointer"
                     >
                       {showFull[post.id] ? " less" : " more"}
                     </button>
