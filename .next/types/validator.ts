@@ -144,6 +144,15 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../src/app/admin/user-info/[username]/post/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/admin/user-info/[username]/post">> = Specific
+  const handler = {} as typeof import("../../src/app/admin/user-info/[username]/post/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/admin/user-info/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/admin/user-info">> = Specific
