@@ -1,1 +1,6 @@
-{}
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/(user)/page": "app/(user)/page.js",
+  "/admin/user-info/page": "app/admin/user-info/page.js"
+}
