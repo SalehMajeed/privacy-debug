@@ -63,15 +63,6 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
-// Validate ../../src/app/(user)/profile/[username]/edit/page.tsx
-{
-  type __IsExpected<Specific extends AppPageConfig<"/profile/[username]/edit">> = Specific
-  const handler = {} as typeof import("../../src/app/(user)/profile/[username]/edit/page.js")
-  type __Check = __IsExpected<typeof handler>
-  // @ts-ignore
-  type __Unused = __Check
-}
-
 // Validate ../../src/app/(user)/profile/[username]/followers/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/profile/[username]/followers">> = Specific
@@ -117,6 +108,42 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
+// Validate ../../src/app/(user)/settings/account/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/settings/account">> = Specific
+  const handler = {} as typeof import("../../src/app/(user)/settings/account/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(user)/settings/edit-profile/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/settings/edit-profile">> = Specific
+  const handler = {} as typeof import("../../src/app/(user)/settings/edit-profile/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(user)/settings/privacy/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/settings/privacy">> = Specific
+  const handler = {} as typeof import("../../src/app/(user)/settings/privacy/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(user)/settings/terms-conditions/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/settings/terms-conditions">> = Specific
+  const handler = {} as typeof import("../../src/app/(user)/settings/terms-conditions/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/(user)/story/[user]/[id]/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/story/[user]/[id]">> = Specific
@@ -144,10 +171,10 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
   type __Unused = __Check
 }
 
-// Validate ../../src/app/admin/user-info/[username]/post/page.tsx
+// Validate ../../src/app/admin/user-info/[username]/page.tsx
 {
-  type __IsExpected<Specific extends AppPageConfig<"/admin/user-info/[username]/post">> = Specific
-  const handler = {} as typeof import("../../src/app/admin/user-info/[username]/post/page.js")
+  type __IsExpected<Specific extends AppPageConfig<"/admin/user-info/[username]">> = Specific
+  const handler = {} as typeof import("../../src/app/admin/user-info/[username]/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
@@ -208,6 +235,15 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 {
   type __IsExpected<Specific extends LayoutConfig<"/">> = Specific
   const handler = {} as typeof import("../../src/app/(user)/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(user)/settings/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/settings">> = Specific
+  const handler = {} as typeof import("../../src/app/(user)/settings/layout.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

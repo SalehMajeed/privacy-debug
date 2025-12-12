@@ -1,6 +1,8 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/auth/login/page": "app/auth/login/page.js",
+  "/admin/user-info/page": "app/admin/user-info/page.js",
+  "/admin/page": "app/admin/page.js",
   "/(user)/page": "app/(user)/page.js",
-  "/admin/user-info/page": "app/admin/user-info/page.js"
+  "/(user)/settings/privacy/page": "app/(user)/settings/privacy/page.js",
+  "/(user)/settings/terms-conditions/page": "app/(user)/settings/terms-conditions/page.js",
+  "/(user)/settings/edit-profile/page": "app/(user)/settings/edit-profile/page.js"
 }
