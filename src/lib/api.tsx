@@ -13,7 +13,7 @@ const registerUser = async (data: Pick<RegisterInput, "emailOrPhone" | "username
         headers: { "Content-Type": "application/json" }
     };
 
-    const apiUrl = createApiUrl("/api/users/register-check");
+    const apiUrl = createApiUrl("/users/register-check");
     console.log("Calling:", apiUrl, data);
     const res = await axios.post(apiUrl, data, config);
 
@@ -25,7 +25,7 @@ async function verifyOtpRegisterUser(data: RegisterInput) {
     const config = {
         headers: { 'Content-Type': 'application/json' },
     };
-    const apiUrl = createApiUrl('/api/users/verify-otp-and-register');
+    const apiUrl = createApiUrl('/users/verify-otp-and-register');
     const res = await axios.post(apiUrl, data, config);
     return res.data;
 }
@@ -36,7 +36,7 @@ async function loginUser(data: LoginInput) {
         headers: { 'Content-Type': 'application/json' },
     };
 
-    const apiUrl = createApiUrl('/api/users/login');
+    const apiUrl = createApiUrl('/users/login');
     console.log("Calling:", apiUrl, data);
     const res = await axios.post(apiUrl, data, config);
     return res.data;
@@ -48,7 +48,7 @@ async function forgetPassword(reqBody: any) {
     const config = {
         headers: { 'Content-Type': 'application/json' },
     };
-    const apiUrl = createApiUrl('/api/users/forgot-password');
+    const apiUrl = createApiUrl('/users/forgot-password');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
@@ -58,7 +58,7 @@ async function sendOtp(reqBody: any) {
     const config = {
         headers: { 'Content-Type': 'application/json' },
     };
-    const apiUrl = createApiUrl('/api/users/verify-otp');
+    const apiUrl = createApiUrl('/users/verify-otp');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
@@ -72,7 +72,7 @@ async function resetPassword(reqBody: any) {
 
     reqBody.newPassword = reqBody.password
     const body = reqBody;
-    const apiUrl = createApiUrl('/api/users/reset-password');
+    const apiUrl = createApiUrl('/users/reset-password');
     const { data } = await axios.post(apiUrl, body, config);
     return data;
 }
@@ -88,7 +88,7 @@ async function updateEmailSendOtp(reqBody: any) {
             // withCredentials: true
         },
     };
-    const apiUrl = createApiUrl('/api/users/update-email-send-otp');
+    const apiUrl = createApiUrl('/users/update-email-send-otp');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
@@ -105,7 +105,7 @@ async function updatePhoneSendOtp(reqBody: any) {
     };
     console.log(reqBody.phone);
 
-    const apiUrl = createApiUrl('/api/users/update-phone-send-otp');
+    const apiUrl = createApiUrl('/users/update-phone-send-otp');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
@@ -120,7 +120,7 @@ async function updateUserEmail(reqBody: any) {
             // withCredentials: true
         },
     };
-    const apiUrl = createApiUrl('/api/users/update-user-email');
+    const apiUrl = createApiUrl('/users/update-user-email');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
@@ -135,7 +135,7 @@ async function updateUserPhone(reqBody: any) {
             // withCredentials: true
         },
     };
-    const apiUrl = createApiUrl('/api/users/update-user-phone');
+    const apiUrl = createApiUrl('/users/update-user-phone');
     const { data } = await axios.post(apiUrl, reqBody, config);
     return data;
 }
