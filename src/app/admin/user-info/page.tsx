@@ -13,76 +13,57 @@ import { useQuery } from '@tanstack/react-query';
 
 
 
-export default function page() {
+export default function page() {  
+  // Fetch current logged-in user
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["currentUser"],
+    queryFn: () => getAllUsers(),
+  });
+
+  console.log("data", data);
 
 
-    // Fetch current logged-in user
-    const { data, isLoading, isError } = useQuery({
-      queryKey: ["currentUser"],
-      queryFn: () => getAllUsers(),
-    });
-  
-    console.log("data",data);
-    
-  
-    if (isLoading) {
-      return (
-        <SidebarProvider>
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <div className="px-4 lg:px-6">
-              </div>
-       <div className="text-center mt-20 text-gray-400">Loading user profile...</div>
+  if (isLoading) {
+    return (
+
+      <div className="flex flex-1 flex-col">
+        <div className="@container/main flex flex-1 flex-col gap-2">
+          <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+            <div className="px-4 lg:px-6">
             </div>
+            <div className="text-center mt-20 text-gray-400">Loading user profile...</div>
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
-      )
-    }
-  
-    if (isError) {
-      return (
-        <SidebarProvider>
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <div className="px-4 lg:px-6">
-              </div>
-       <div className="text-center mt-20 text-gray-400">Error loading user profile.</div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+
+      <div className="flex flex-1 flex-col">
+        <div className="@container/main flex flex-1 flex-col gap-2">
+          <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+            <div className="px-4 lg:px-6">
             </div>
+            <div className="text-center mt-20 text-gray-400">Error loading user profile.</div>
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
-      )
-    }
-  
-  
+      </div>
+    )
+  }
 
   return (
-  <SidebarProvider>
-      <AppSidebar variant="inset" />
-      <SidebarInset>
-        <SiteHeader />
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <div className="px-4 lg:px-6">
-              </div>
-              <AdminUserInfo data={data} />
-            </div>
+    <div className="flex flex-1 flex-col">
+      <div className="@container/main flex flex-1 flex-col gap-2">
+        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+          <div className="px-4 lg:px-6">
           </div>
+          <AdminUserInfo data={data} />
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </div>
+    </div>
+
   )
 }
 
