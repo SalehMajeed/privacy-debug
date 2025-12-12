@@ -13,13 +13,13 @@ import {
   type UniqueIdentifier,
 } from "@dnd-kit/core"
 import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
-import { IconX, IconUser, IconVideo } from "@tabler/icons-react"
 import {
   arrayMove,
   SortableContext,
   useSortable,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
+
 import { CSS } from "@dnd-kit/utilities"
 import {
   IconChevronDown,
@@ -31,10 +31,9 @@ import {
   IconDotsVertical,
   IconGripVertical,
   IconLayoutColumns,
-  IconLoader,
-  IconPlus,
-  IconTrendingUp,
+
 } from "@tabler/icons-react"
+
 import {
   ColumnDef,
   ColumnFiltersState,
@@ -50,19 +49,12 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
-import { toast } from "sonner"
+
 import { z } from "zod"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Drawer,
@@ -91,15 +83,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { 
-  Dialog, 
-  DialogContent, 
-  DialogHeader, 
-  DialogTitle 
-} from "@/components/ui/dialog"
 
-
-import { Separator } from "@/components/ui/separator"
 import {
   Table,
   TableBody,
@@ -114,6 +98,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
+import { useRouter } from "next/navigation"
 
 // CORRECTED Schema based on your actual data structure
 export const userSchema = z.object({
@@ -144,106 +129,6 @@ export const userSchema = z.object({
 export type User = z.infer<typeof userSchema>
 
 
-
-interface Video {
-  uuid: string
-  title: string
-  caption: string
-  videoUrl: string
-  externalAudioSrc: string | null
-}
-
-interface UserVideosModalProps {
-  isOpen: boolean
-  onClose: () => void
-  username: string
-  userProfile: any
-  videos: Video[]
-}
-
-// Video Modal Component
-function UserVideosModal({ 
-  isOpen, 
-  onClose, 
-  username, 
-  userProfile, 
-  videos 
-}: UserVideosModalProps) {
-  return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <IconUser className="h-5 w-5" />
-            {userProfile?.name || username}'s Videos
-            <Badge variant="secondary" className="ml-2">
-              {videos.length} {videos.length === 1 ? 'video' : 'videos'}
-            </Badge>
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="space-y-6">
-          {videos.length === 0 ? (
-            <div className="text-center py-12 text-muted-foreground">
-              <IconVideo className="h-16 w-16 mx-auto mb-4 opacity-50" />
-              <p className="text-lg font-medium">No videos found</p>
-              <p className="text-sm">This user hasn't uploaded any videos yet.</p>
-            </div>
-          ) : (
-            videos.map((video) => (
-              <div key={video.uuid} className="border rounded-lg p-4 space-y-4 bg-card">
-                <div className="flex justify-between items-start gap-4">
-                  <div className="space-y-2 flex-1">
-                    <h3 className="font-semibold text-lg text-foreground">
-                      {video.title}
-                    </h3>
-                    {video.caption && (
-                      <p className="text-muted-foreground">{video.caption}</p>
-                    )}
-                  </div>
-                  <Badge variant="outline" className="shrink-0">
-                    Video
-                  </Badge>
-                </div>
-
-                <div className="aspect-video bg-black rounded-lg overflow-hidden border">
-                  <video
-                    controls
-                    className="w-full h-full object-contain"
-                    preload="metadata"
-                  >
-                    <source src={video.videoUrl} type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-
-                <div className="flex justify-between items-center text-sm text-muted-foreground">
-                  <span className="font-mono text-xs">
-                    ID: {video.uuid.slice(0, 8)}...
-                  </span>
-                  {video.externalAudioSrc && (
-                    <Badge variant="secondary" className="text-xs">
-                      External Audio
-                    </Badge>
-                  )}
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        <div className="flex justify-end pt-4 border-t">
-          <Button onClick={onClose} variant="outline">
-            <IconX className="h-4 w-4 mr-2" />
-            Close
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  )
-}
-
-
 function DragHandle({ id }: { id: string }) {
   const { attributes, listeners } = useSortable({
     id,
@@ -263,7 +148,6 @@ function DragHandle({ id }: { id: string }) {
   )
 }
 
-// CORRECTED Columns with proper data access
 // CORRECTED Columns with proper data access
 const columns: ColumnDef<z.infer<typeof userSchema>>[] = [
   {
@@ -298,44 +182,33 @@ const columns: ColumnDef<z.infer<typeof userSchema>>[] = [
     enableHiding: false,
   },
   {
-  accessorKey: "userProfile.name",
-  header: "Name",
-  cell: ({ row }) => {
-    const [isVideosModalOpen, setIsVideosModalOpen] = React.useState(false)
-    const userData = row.original
-    const videos = userData.videos || []
-    
-    return (
-      <>
-        <div className="max-w-[300px] truncate">
-          <div className="flex items-center gap-2 group">
-           
-            
-            
+    accessorKey: "userProfile.name",
+    header: "Name",
+    cell: ({ row }) => {
+      const [isVideosModalOpen, setIsVideosModalOpen] = React.useState(false)
+      const userData = row.original
+      const videos = userData.videos || []
+      const router = useRouter()
+      return (
+        <>
+          <div className="max-w-[300px] truncate">
+            <div className="flex items-center gap-2 group">
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsVideosModalOpen(true)}
+                onClick={() => router.push(`/admin/user-info/${userData.username}`)}
               >
- <span className="g transition-colors">
-              {userData.userProfile?.name || "No name available"}
-            </span>
+                <span className="g transition-colors">
+                  {userData.userProfile?.name || "No name available"}
+                </span>
               </Button>
+            </div>
           </div>
-        </div>
-
-        <UserVideosModal
-          isOpen={isVideosModalOpen}
-          onClose={() => setIsVideosModalOpen(false)}
-          username={userData.username}
-          userProfile={userData.userProfile}
-          videos={videos}
-        />
-      </>
-    )
+        </>
+      )
+    },
+    enableHiding: false,
   },
-  enableHiding: false,
-},
   {
     accessorKey: "username",
     header: "Username",
@@ -379,7 +252,7 @@ const columns: ColumnDef<z.infer<typeof userSchema>>[] = [
     header: "Bio",
     cell: ({ row }) => (
       <div className="max-w-[300px] truncate">
-        {row.original.userProfile.bio || "No bio"}
+        {row.original.userProfile?.bio || "No bio"}
       </div>
     ),
   },
@@ -387,7 +260,7 @@ const columns: ColumnDef<z.infer<typeof userSchema>>[] = [
     id: "actions",
     cell: ({ row }) => {
       const [isDrawerOpen, setIsDrawerOpen] = React.useState(false)
-      const isMobile = useIsMobile() 
+      const isMobile = useIsMobile()
 
       return (
         <>
@@ -776,6 +649,6 @@ export function AdminUserInfo({
     </Tabs>
   )
 }
-  
+
 
 

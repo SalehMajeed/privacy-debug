@@ -2,7 +2,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { Camera, Loader2, Trash2 } from "lucide-react";
 import React, { useState } from "react";
-import { UpdateProfile } from "../../api";
+import { UpdateProfile } from "../../profile/api";
 
 function EditProfilePage() {
   const [selectedImage, setSelectedImage] = useState<File | null>(null); // store actual file
@@ -66,16 +66,16 @@ function EditProfilePage() {
     updateProfileMutation.mutate(formData);
   };
 
-const handleChange = (e:any) => {
-  let input = e.target.value.trim();
+  const handleChange = (e: any) => {
+    let input = e.target.value.trim();
 
-  // Agar user ne http/https nahi likha, to hum add kar denge
-  if (input && !/^https?:\/\//i.test(input)) {
-    input = "https://" + input;
-  }
+    // Agar user ne http/https nahi likha, to hum add kar denge
+    if (input && !/^https?:\/\//i.test(input)) {
+      input = "https://" + input;
+    }
 
-  setUrl(input);
-};
+    setUrl(input);
+  };
 
   return (
     <div className="w-full flex justify-center items-center mt-10">

@@ -11,7 +11,7 @@
  function createApiUrl(url: string) {
   // Development URL
   if (process.env.NODE_ENV !== "production") {
-    return `http://localhost:3000${url}`;
+    return `${process.env.NEXT_PUBLIC_LOCAL_API_URL}${url}`;
   }
   // Production URL
   return `${process.env.NEXT_PUBLIC_PRODUCTION_API_URL}${url}`;

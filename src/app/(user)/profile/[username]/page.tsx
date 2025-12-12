@@ -123,11 +123,11 @@ function ProfilePage() {
                 <div className="font-semibold text-lg">{user.username}</div>
                 {!isMobile && (
                   isOwnProfile ? (
-                    <Link href={`/profile/${user.username}/edit`}>
+                    <Link href={`/settings/edit-profile`}>
                       <button className="mt-2 px-4 py-1 rounded text-sm font-medium transition-colors bg-gray-700 text-white hover:bg-gray-600">
                         Edit Profile
                       </button>
-                    </Link> 
+                    </Link>
                   ) : isFollowing ? (
                     <button
                       onClick={() => unfollowMutation.mutate(user.id)}
@@ -201,7 +201,7 @@ function ProfilePage() {
         {isMobile && (
           <div className="w-full mt-4">
             {isOwnProfile ? (
-              <Link href={`/profile/${user.username}/edit`}>
+              <Link href={`/settings/edit-profile`}>
                 <button className="w-full py-3 rounded-lg text-sm font-medium bg-gray-700 text-white hover:bg-gray-600 transition shadow-lg cursor-pointer">
                   Edit Profile
                 </button>
@@ -227,7 +227,7 @@ function ProfilePage() {
         )}
         {/* Icons Section */}
         <div className="flex justify-around mt-6">
-          <Home size={28} className="cursor-pointer"/>
+          <Home size={28} className="cursor-pointer" />
           <Clapperboard size={28} className="cursor-pointer" />
           <User size={28} className="cursor-pointer" />
         </div>
