@@ -26,6 +26,8 @@ export default function Register() {
   } = useAuthStore();
 
   const [message, setMessage] = useState<string | null>(null);
+  const [agree, setAgree] = useState(false);
+
 
   useEffect(() => {
     return () => resetAuth();
@@ -168,14 +170,32 @@ export default function Register() {
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <p className="text-gray-400 text-sm mb-4">
-          By signing up, you agree to our Terms, Privacy Policy and Cookies Policy
-        </p>
+        <div className="flex items-center gap-2  mt-4 mb-4">
+          <input
+            type="checkbox"
+            id="agree"
+            checked={agree}
+            onChange={(e) => setAgree(e.target.checked)}
+            className="w-4 h-4 cursor-pointer"
+          />
+          <label htmlFor="agree" className="text-sm text-gray-400 cursor-pointer">
+            I agree to the <Link className="text-blue-500" href='./terms-conditions'>Terms</Link> & <Link className="text-blue-500" href='./privacy'>Privacy Policy</Link>
+          </label>
+        </div>
 
-        <button
+        {/* <button
           className="w-full mb-4 p-2  bg-[#00CFFF] text-white rounded"
           onClick={handleSignUp}
           disabled={(signUpMutation as any).isLoading}
+        >
+          {(signUpMutation as any).isLoading ? "Signing Up..." : "Sign Up"}
+        </button> */}
+
+        <button
+          className={`w-full mb-4 p-2 rounded text-white transition-all
+          ${agree ? "bg-[#00CFFF]" : "bg-[#00CFFF]/40 cursor-not-allowed"}`}
+          onClick={handleSignUp}
+          disabled={!agree || (signUpMutation as any).isLoading}
         >
           {(signUpMutation as any).isLoading ? "Signing Up..." : "Sign Up"}
         </button>

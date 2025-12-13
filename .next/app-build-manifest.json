@@ -12,6 +12,11 @@
       "static/css/app/(user)/page.css",
       "static/chunks/app/(user)/page.js"
     ],
+    "/(user)/[id]/page": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(user)/[id]/page.js"
+    ],
     "/auth/layout": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -29,11 +34,6 @@
       "static/css/app/auth/login/page.css",
       "static/chunks/app/auth/login/page.js"
     ],
-    "/(user)/search/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(user)/search/page.js"
-    ],
     "/(user)/reels/[id]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
@@ -45,20 +45,20 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(user)/profile/[username]/page.js"
     ],
-    "/(user)/profile/[username]/following/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(user)/profile/[username]/following/page.js"
-    ],
     "/(user)/explore/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/(user)/explore/page.js"
     ],
-    "/(user)/[id]/page": [
+    "/(user)/search/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/(user)/[id]/page.js"
+      "static/chunks/app/(user)/search/page.js"
+    ],
+    "/(user)/settings/layout": [
+      "static/chunks/webpack.js",
+      "static/chunks/main-app.js",
+      "static/chunks/app/(user)/settings/layout.js"
     ],
     "/(user)/settings/edit-profile/page": [
       "static/chunks/webpack.js",
@@ -70,36 +70,25 @@
       "static/chunks/main-app.js",
       "static/chunks/app/(user)/settings/privacy/page.js"
     ],
-    "/(user)/settings/layout": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(user)/settings/layout.js"
-    ],
-    "/(user)/settings/account/page": [
-      "static/chunks/webpack.js",
-      "static/chunks/main-app.js",
-      "static/chunks/app/(user)/settings/account/page.js"
-    ],
     "/(user)/settings/terms-conditions/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/(user)/settings/terms-conditions/page.js"
     ],
-    "/admin/layout": [
+    "/auth/terms-conditions/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/css/app/admin/layout.css",
-      "static/chunks/app/admin/layout.js"
+      "static/chunks/app/auth/terms-conditions/page.js"
     ],
-    "/admin/user-info/page": [
+    "/auth/privacy/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/admin/user-info/page.js"
+      "static/chunks/app/auth/privacy/page.js"
     ],
-    "/admin/page": [
+    "/(user)/settings/account/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/admin/page.js"
+      "static/chunks/app/(user)/settings/account/page.js"
     ]
   }
 }
