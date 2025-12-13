@@ -135,10 +135,10 @@ export default function TermsAndConditions() {
             title="11. Contact Us"
             content={
               <a
-                href="mailto:legal@yourapp.com"
+                href="mailto:hithoy.help@gmail.com"
                 className="inline-block mt-4 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-medium transition-colors"
               >
-                legal@yourapp.com
+                hithoy.help@gmail.com
               </a>
             }
           />
