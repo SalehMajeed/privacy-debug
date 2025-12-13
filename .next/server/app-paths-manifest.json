@@ -1,8 +1,9 @@
 {
-  "/admin/user-info/page": "app/admin/user-info/page.js",
-  "/admin/page": "app/admin/page.js",
-  "/(user)/page": "app/(user)/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/auth/login/page": "app/auth/login/page.js",
+  "/(user)/profile/[username]/page": "app/(user)/profile/[username]/page.js",
+  "/auth/register/page": "app/auth/register/page.js",
+  "/(user)/settings/edit-profile/page": "app/(user)/settings/edit-profile/page.js",
   "/(user)/settings/privacy/page": "app/(user)/settings/privacy/page.js",
-  "/(user)/settings/terms-conditions/page": "app/(user)/settings/terms-conditions/page.js",
-  "/(user)/settings/edit-profile/page": "app/(user)/settings/edit-profile/page.js"
+  "/(user)/settings/terms-conditions/page": "app/(user)/settings/terms-conditions/page.js"
 }

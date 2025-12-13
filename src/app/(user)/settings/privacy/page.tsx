@@ -44,10 +44,10 @@ export default function PrivacyPolicy() {
           {/* All 10 Sections */}
           <div className="space-y-6">
             <Section icon={<UserCheck className="w-6 h-6 text-indigo-500" />} title="1. Information We Collect"
-              items={["Name, username, and email address","Profile photo and content you upload (photos, videos, audio)","Device information and basic usage data","Messages and interactions (likes, comments, follows)"]} />
+              items={["Name, username, and email address", "Profile photo and content you upload (photos, videos, audio)", "Device information and basic usage data", "Messages and interactions (likes, comments, follows)"]} />
 
             <Section icon={<Database className="w-6 h-6 text-green-500" />} title="2. How We Use Your Information"
-              items={["Provide and improve our services","Personalize your experience","Maintain security and prevent misuse","Analyze performance and develop new features"]} />
+              items={["Provide and improve our services", "Personalize your experience", "Maintain security and prevent misuse", "Analyze performance and develop new features"]} />
 
             <Section icon={<Copyright className="w-6 h-6 text-purple-500" />} title="3. User Content"
               content="Any content you upload remains your property. You are solely responsible for the content you post." />
@@ -56,20 +56,20 @@ export default function PrivacyPolicy() {
               content={<><p className="mb-3">You are fully responsible for any copyrighted material.</p><p>We are not liable for user copyright violations.</p><p className="text-orange-500 text-sm font-medium mt-3">Valid complaint → Immediate removal</p></>} />
 
             <Section icon={<Share2 className="w-6 h-6 text-blue-500" />} title="5. Data Sharing"
-              content={<><p className="text-green-500 font-semibold">We NEVER sell your data.</p><p className="text-gray-400 mt-2">Shared only for:</p><div className="text-sm text-gray-500 space-y-1 mt-2">• Legal requirements<br/>• Platform & user safety<br/>• Trusted service providers</div></>} />
+              content={<><p className="text-green-500 font-semibold">We NEVER sell your data.</p><p className="text-gray-400 mt-2">Shared only for:</p><div className="text-sm text-gray-500 space-y-1 mt-2">• Legal requirements<br />• Platform & user safety<br />• Trusted service providers</div></>} />
 
             <Section icon={<Lock className="w-6 h-6 text-red-500" />} title="6. Data Security"
               content="We use bank-level encryption and security measures. No system is 100% secure, but we do our best." />
 
             <Section icon={<UserX className="w-6 h-6 text-teal-500" />} title="7. Your Rights"
-              items={["Edit or delete your account anytime","Request complete data removal","Contact us for privacy concerns"]} />
+              items={["Edit or delete your account anytime", "Request complete data removal", "Contact us for privacy concerns"]} />
 
             <Section icon={<RefreshCw className="w-6 h-6 text-yellow-500" />} title="8. Changes to Policy"
               content="We may update this policy anytime. By continuing to use the app after changes, you accept the updated policy." />
 
             <Section icon={<Mail className="w-6 h-6 text-pink-500" />} title="9. Contact Us"
-              content={<a href="mailto:privacy@yourapp.com" className="inline-block mt-4 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-medium transition">
-                privacy@yourapp.com
+              content={<a href="mailto:hithoy.help@gmail.com" className="inline-block mt-4 px-6 py-3 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-medium transition">
+                hithoy.help@gmail.com
               </a>} />
 
             {/* NEW: 10. Delete Your Account */}
