@@ -1,11 +1,24 @@
+// /** @type {import('next').NextConfig} */
+// const nextConfig = {
+//   eslint: {
+//     ignoreDuringBuilds: true, // ESLint errors ignor
+//   },
+//   typescript: {
+//     ignoreBuildErrors: true, // TypeScript errors ignore
+//   },
+// };
+
+// module.exports = nextConfig;
+
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
-    ignoreDuringBuilds: true, // ESLint errors ignor
+    ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true, // TypeScript errors ignore
+    ignoreBuildErrors: true,
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;
